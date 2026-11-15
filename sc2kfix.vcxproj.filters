@@ -542,9 +542,6 @@
     <ClCompile Include="thirdparty\miniz\miniz.c">
       <Filter>Source Files\Third-Party\miniz</Filter>
     </ClCompile>
-    <ClCompile Include="modules\save_sc2x.cpp">
-      <Filter>Source Files\Modules</Filter>
-    </ClCompile>
     <ClCompile Include="hooks\hook_terrainhandling.cpp">
       <Filter>Source Files\Hooks</Filter>
     </ClCompile>

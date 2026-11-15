@@ -53,8 +53,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 0,12,0,0
- PRODUCTVERSION 0,12,0,0
+ FILEVERSION 0,11,3,0
+ PRODUCTVERSION 0,11,3,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -71,12 +71,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "sc2kfix Project"
             VALUE "FileDescription", "Bugfix and modding DLL for SimCity 2000: Special Edition"
-            VALUE "FileVersion", "0.12.0.0"
+            VALUE "FileVersion", "0.11.3.0"
             VALUE "InternalName", "sc2kfix.dll"
             VALUE "LegalCopyright", "Copyright (C) 2025-2026 sc2kfix Project"
             VALUE "OriginalFilename", "sc2kfix.dll"
             VALUE "ProductName", "sc2kfix"
-            VALUE "ProductVersion", "0.12.0.0"
+            VALUE "ProductVersion", "0.11.3.0"
         END
     END
     BLOCK "VarFileInfo"
@@ -504,10 +504,10 @@ BEGIN
     CONTROL         " Always skip introduction videos (Default: off)",IDC_SETTINGS_CHECK_SKIP_INTRO,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,143,280,10
     ICON            IDI_TOPSECRET,IDC_STATIC_TOPSECRET,24,242,20,20,SS_REALSIZEIMAGE,WS_EX_TRANSPARENT
-    CTEXT           "sc2kfix Release 12 Development Branch",IDC_STATIC_RELEASEBANNER,66,251,222,12
-    CTEXT           "Here be dragons (note: dragons not yet fully implemented)",IDC_STATIC_RELEASEMESSAGE,66,263,222,12
-    CONTROL         " Use the new SC2X save format by default (Default: on)",IDC_SETTINGS_CHECK_SC2X_DEFAULT,
-                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,128,280,10
+    CTEXT           "sc2kfix Release 11c",IDC_STATIC_RELEASEBANNER,66,251,222,12
+    CTEXT           "Now with approximately NaN% fewer memory and disk leaks!",IDC_STATIC_RELEASEMESSAGE,66,263,222,12
+    CONTROL         " Use the new SC2X save format by default (Default: off)",IDC_SETTINGS_CHECK_SC2X_DEFAULT,
+                    "Button",BS_AUTOCHECKBOX | WS_DISABLED | WS_TABSTOP,14,128,280,10
 END
 
 IDD_SETTINGS_AUDIO DIALOGEX 0, 0, 307, 284
@@ -735,8 +735,8 @@ BEGIN
         RIGHTMARGIN, 311
         BOTTOMMARGIN, 240
     END
-    
-	SC2K_DIALOG_OWNER, DIALOG
+
+    SC2K_DIALOG_OWNER, DIALOG
     BEGIN
     END
 

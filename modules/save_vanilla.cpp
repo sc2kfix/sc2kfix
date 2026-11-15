@@ -970,13 +970,10 @@ int L_SimcityApp_DoLoad(CSimcityAppPrimary *pSCApp, char *lpFileName) {
 		GameMain_String_OperatorSet(&strCityFilename, lpFileName);
 		GameMain_CmdTarget_BeginWaitCursor(pSCApp);
 
-		// Run L_IsBaseGameFile to see if the file being loaded is a .SC2 file. If not, match
-		// against the filespec *.sc2x and see if we need to do an SC2X load. Otherwise, try
-		// a Classic city load and fail from there.
+		// Run L_IsBaseGameFile to see if the file being loaded is a .SC2 file. Otherwise, try a
+		// Classic city load and fail from there.
 		if (L_IsBaseGameFile(f, lpFileName))
 			ret = L_SimcityApp_OpenCity(pSCApp, f, lpFileName);
-		else if (PathMatchSpecA(lpFileName, "*.sc2x"))
-			ret = Save_LoadCitySC2X(f, lpFileName);
 		fclose(f);
 		if (!ret) {
 			if (L_IsClassicCityFileValid(lpFileName)) {
@@ -1644,10 +1641,7 @@ int L_SimcityApp_DoSave(CSimcityAppPrimary *pSCApp, const char *lpFileName, char
 		// doesn't appear to be used in the subsequent call (or
 		// perhaps not in the release build - beyond the downstream
 		// local-copy being destroyed).
-		if (PathMatchSpecA(lpFileName, "*.sc2x"))
-			ret = Save_SaveCitySC2X(f);
-		else
-			ret = L_SimcityApp_WriteCity(pSCApp, f);
+		ret = L_SimcityApp_WriteCity(pSCApp, f);
 		GameMain_CmdTarget_EndWaitCursor(pSCApp);
 		if (pSCView) {
 			if (dwWasZoomedIn)
