@@ -69,6 +69,7 @@
 
 // 'Owner' Dialog
 #define SC2K_DIALOG_OWNER_LBL_MAYORNAME       139
+#define SC2K_DIALOG_OWNER_LBL_COMPANYNAME     140
 
 // 'Select Item' Dialog
 // This one is used for arcologies, bridges and power plants,
