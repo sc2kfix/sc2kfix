@@ -1437,23 +1437,11 @@ static BOOL CALLBACK Hook_MainDialogProc(HWND hwndDlg, UINT message, WPARAM wPar
 	return lpMainDialogAfxProc(hwndDlg, message, wParam, lParam);
 }
 
-// Hook to replace the MFC dialog proc for the registration dialog
-static BOOL CALLBACK Hook_OwnerInfoDialogProc(HWND hwndDlg, UINT message, WPARAM wParam, LPARAM lParam) {
-	switch (message) {
-	case WM_INITDIALOG:
-		SetDlgItemText(hwndDlg, SC2K_DIALOG_OWNER_LBL_MAYORNAME, jsonSettingsCore[C_SIMCITY2000][S_SIM_REG][I_SIM_REG_MAYORNAME].ToString().c_str());
-		CenterDialogBox(hwndDlg);
-		break;
-	}
-	return FALSE;
-}
-
 #pragma warning(disable : 6387)
 // Hook required due to the modeless dialog cases being handled in a different manner.
 extern "C" HWND __stdcall Hook_CreateDialogParamA(HINSTANCE hInstance, LPCSTR lpTemplateName, HWND hWndParent, DLGPROC lpDialogFunc, LPARAM dwInitParam) {
 	switch ((DWORD)lpTemplateName) {
 	case SC2K_DIALOG_OWNER:
-		return CreateDialogParamA(hSC2KFixModule, lpTemplateName, hWndParent, Hook_OwnerInfoDialogProc, dwInitParam);
 	case SC2K_DIALOG_POPULATION:
 	case SC2K_DIALOG_GRAPH:
 	case SC2K_DIALOG_INDUSTRY:
