@@ -1187,6 +1187,7 @@ extern "C" BOOL __cdecl Hook_ReadTileNameInformation1996(tileName_t *pTileName) 
 	nNameLength = _byteswap_ushort(pTileName->nNameLength);
 	pNewTileName = (char *)Game_AllocateDataEntry(nNameLength + 1);
 	if (pNewTileName) {
+		memset(pNewTileName, 0, nNameLength + 1);
 		memcpy(pNewTileName, &pTileName->pBuf, nNameLength);
 		pNewTileName[nNameLength] = 0;
 		if (pTileNames[nTileNameID]) {

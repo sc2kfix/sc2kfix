@@ -146,6 +146,7 @@ extern "C" void __stdcall Hook_PowerPlantDialog_OnDrawEntire(int nPos, int nCtlI
 	SIZE textSz;
 	POINT pt;
 	int nY;
+	const char *pTileStr;
 	int nImageX, nImageY;
 
 	hDlgItem = GetDlgItem(pThis->m_hWnd, nCtlID);
@@ -182,7 +183,11 @@ extern "C" void __stdcall Hook_PowerPlantDialog_OnDrawEntire(int nPos, int nCtlI
 	MoveToEx(pDC->m_hDC, nOuterHalfWidth - textSz.cx / 2, nY, &pt);
 	TextOutA(pDC->m_hDC, 0, 0, szBuf, strlen(szBuf));
 	SetTextColor(pDC->m_hDC, crTextOld);
-	strcpy_s(szBuf, cityToolGroupStrings[CITY_MENUTOOL_POS(nAvailablePlant + POWER_PLANTS_COAL, CITYTOOL_GROUP_POWER)].m_pchData);
+	pTileStr = pTileNames[wPowerPlantSpriteIDs[nAvailablePlant] - SPRITE_MEDIUM_START];
+	if (!pTileStr)
+		strcpy_s(szBuf, cityToolGroupStrings[CITY_MENUTOOL_POS(nAvailablePlant + POWER_PLANTS_COAL, CITYTOOL_GROUP_POWER)].m_pchData);
+	else
+		strcpy_s(szBuf, pTileStr);
 	GetTextExtentPointA(pDC->m_hAttribDC, szBuf, strlen(szBuf), &textSz);
 	nY = nY - textSz.cy;
 	MoveToEx(pDC->m_hDC, nOuterHalfWidth - textSz.cx / 2, nY, &pt);

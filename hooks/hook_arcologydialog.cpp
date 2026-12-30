@@ -216,7 +216,7 @@ extern "C" void __stdcall Hook_SelectArcologyDialog_OnDrawEntire(int nPos, int n
 	MoveToEx(pDC->m_hDC, nOuterHalfWidth - textSz.cx / 2, nY, &pt);
 	TextOutA(pDC->m_hDC, 0, 0, szBuf, strlen(szBuf));
 	SetTextColor(pDC->m_hDC, crTextOld);
-	pTileStr = pTileNames[nPos + TILE_ARCOLOGY_PLYMOUTH];
+	pTileStr = pTileNames[dwArcologySpriteIDs[nPos] - SPRITE_MEDIUM_START];
 	if (!pTileStr)
 		strcpy_s(szBuf, cityToolGroupStrings[CITY_MENUTOOL_POS(nPos + REWARDS_ARCOLOGIES_PLYMOUTH, CITYTOOL_GROUP_REWARDS)].m_pchData);
 	else
@@ -229,7 +229,7 @@ extern "C" void __stdcall Hook_SelectArcologyDialog_OnDrawEntire(int nPos, int n
 	nImageX = (nInnerWidth - pThis->dwSADPoints[nPos].x - 1) >> 1;
 	nImageY = (nInnerHeight - pThis->dwSADPoints[nPos].y) >> 1;
 	Game_Graphics_SetColorTableFromApplicationPalette(pThis->dwSADCGraphicsOne[nPos]);
-	Game_Graphics_BitBlit(pThis->dwSADCGraphicsOne[nPos], lpDIS->hDC, nImageX + 1, nImageY - 12, pThis->dwSADPoints[nPos].x, pThis->dwSADPoints[nPos].y, 0, 0);
+	Game_Graphics_BitBlit(pThis->dwSADCGraphicsOne[nPos], lpDIS->hDC, nImageX + 1, nImageY - 16, pThis->dwSADPoints[nPos].x, pThis->dwSADPoints[nPos].y, 0, 0);
 	if (dwState == TBBS_CHECKED)
 		InvertRect(pDC->m_hDC, &rcDest);
 	L_SetButtonShape_SC2K1996(lpDIS->hDC, nInnerWidth, nInnerHeight, dwState);
